@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLowData } from '../context/LowDataContext.jsx';
 
-/**
- * Responsive image frame with shimmer skeleton, smooth reveal, and optional editorial caption.
- */
+/** Responsive image frame with optional slideshow and editorial caption. */
 export default function LazyImage({
   src = '',
+  slides = [],
   caption = '',
   className = '',
   alt = '',
@@ -13,26 +12,43 @@ export default function LazyImage({
   width = 800,
   height = 600,
   eager = false,
+  intervalMs = 5000,
   onClick,
 }) {
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [loadedSrc, setLoadedSrc] = useState('');
+  const [failedSrc, setFailedSrc] = useState('');
   const imgRef = useRef(null);
   const { enabled } = useLowData();
-
-  const isExternal = /^https?:\/\//i.test(src);
-  const resolvedSrc = src
+  const sources = (slides.length ? slides : [src]).filter(Boolean);
+  const currentSrc = sources.length ? sources[slideIndex % sources.length] : '';
+  const isExternal = /^https?:\/\//i.test(currentSrc);
+  const resolvedSrc = currentSrc
     ? isExternal && enabled
-      ? `${src}${src.includes('?') ? '&' : '?'}w=480`
-      : src
-    : undefined;
+      ? `${currentSrc}${currentSrc.includes('?') ? '&' : '?'}w=480`
+      : currentSrc
+    : '';
+  const loaded = Boolean(resolvedSrc) && loadedSrc === resolvedSrc;
+  const failed = Boolean(resolvedSrc) && failedSrc === resolvedSrc;
+  const canSlide = sources.length > 1;
 
   useEffect(() => {
-    setFailed(false);
-    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
-      setLoaded(true);
-    } else {
-      setLoaded(false);
+    setSlideIndex(0);
+  }, [sources.join('|')]);
+
+  useEffect(() => {
+    if (!canSlide || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setSlideIndex((index) => (index + 1) % sources.length);
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [canSlide, intervalMs, sources.length]);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoadedSrc(resolvedSrc);
     }
   }, [resolvedSrc]);
 
@@ -41,10 +57,10 @@ export default function LazyImage({
         role: 'button',
         tabIndex: 0,
         onClick,
-        onKeyDown: (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onClick(e);
+        onKeyDown: (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            onClick(event);
           }
         },
       }
@@ -54,12 +70,13 @@ export default function LazyImage({
     <div
       className={`placeholder ${portrait ? 'portrait' : ''} ${loaded ? 'is-loaded' : ''} ${
         onClick ? 'is-clickable' : ''
-      } ${className}`}
+      } ${canSlide ? 'has-slideshow' : ''} ${className}`}
       style={{ aspectRatio: `${width}/${height}` }}
       {...interactiveProps}
     >
       {resolvedSrc && !failed && (
         <img
+          key={resolvedSrc}
           ref={imgRef}
           className={`lazy-image ${loaded ? 'loaded' : ''}`}
           src={resolvedSrc}
@@ -68,8 +85,8 @@ export default function LazyImage({
           height={height}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          onLoad={() => setLoadedSrc(resolvedSrc)}
+          onError={() => setFailedSrc(resolvedSrc)}
         />
       )}
       {caption && <span className="placeholder-caption">{caption}</span>}

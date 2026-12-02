@@ -113,7 +113,9 @@
   font-weight: 700;
   color: var(--muted);
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .lang-pill .active {
@@ -188,25 +190,25 @@
 
 .btn-outline:hover {
   transform: translateY(-2px);
-  border-color: #CBD5E1;
+  border-color: #cbd5e1;
   box-shadow: var(--shadow-md);
 }
 
 /* Footer */
 .footer {
   background: var(--ink);
-  color: #CBD5E1;
+  color: #cbd5e1;
   margin-top: 88px;
   padding: 64px 0 28px;
 }
 
 .footer a {
-  color: #CBD5E1;
+  color: #cbd5e1;
   transition: color 0.2s;
 }
 
 .footer a:hover {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .footer-grid {
@@ -240,13 +242,19 @@
 /* Floating WhatsApp button */
 @keyframes whatsappPulse {
   0% {
-    box-shadow: 0 10px 26px rgba(21, 128, 61, 0.28), 0 0 0 0 rgba(21, 128, 61, 0.4);
+    box-shadow:
+      0 10px 26px rgba(21, 128, 61, 0.28),
+      0 0 0 0 rgba(21, 128, 61, 0.4);
   }
   70% {
-    box-shadow: 0 10px 26px rgba(21, 128, 61, 0.28), 0 0 0 14px rgba(21, 128, 61, 0);
+    box-shadow:
+      0 10px 26px rgba(21, 128, 61, 0.28),
+      0 0 0 14px rgba(21, 128, 61, 0);
   }
   100% {
-    box-shadow: 0 10px 26px rgba(21, 128, 61, 0.28), 0 0 0 0 rgba(21, 128, 61, 0);
+    box-shadow:
+      0 10px 26px rgba(21, 128, 61, 0.28),
+      0 0 0 0 rgba(21, 128, 61, 0);
   }
 }
 
@@ -287,7 +295,7 @@
   background: linear-gradient(
     110deg,
     var(--placeholder-from) 25%,
-    #F5F0E8 50%,
+    #f5f0e8 50%,
     var(--placeholder-from) 75%
   );
   background-size: 200% 100%;
@@ -317,13 +325,15 @@
   background: rgba(17, 24, 39, 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   padding: 6px 12px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
 }
 
 .lazy-image {
@@ -495,13 +505,13 @@
 }
 
 .toast-status.success {
-  background: #DCFCE7;
+  background: #dcfce7;
   color: #166534;
 }
 
 .toast-status.error {
-  background: #FEE2E2;
-  color: #991B1B;
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 @media (max-width: 900px) {

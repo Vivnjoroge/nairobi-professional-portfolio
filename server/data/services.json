@@ -1,5 +1,26 @@
 [
-{"id":"starter","name":"Starter","price":25000,"description":"For individuals and small events.","featured":false,"deliverables":["4-hour coverage","150 edited photos","Online gallery"]},
-{"id":"standard","name":"Standard","price":60000,"description":"For weddings and small businesses.","featured":true,"deliverables":["8-hour coverage","400 edited photos","Online gallery and highlight gallery"]},
-{"id":"premium","name":"Premium","price":120000,"description":"For large weddings and corporate work.","featured":false,"deliverables":["Full-day coverage","800 edited photos","Priority editing and premium album"]}
+  {
+    "id": "starter",
+    "name": "Starter",
+    "price": 25000,
+    "description": "For individuals and small events.",
+    "featured": false,
+    "deliverables": ["4-hour coverage", "150 edited photos", "Online gallery"]
+  },
+  {
+    "id": "standard",
+    "name": "Standard",
+    "price": 60000,
+    "description": "For weddings and small businesses.",
+    "featured": true,
+    "deliverables": ["8-hour coverage", "400 edited photos", "Online gallery and highlight gallery"]
+  },
+  {
+    "id": "premium",
+    "name": "Premium",
+    "price": 120000,
+    "description": "For large weddings and corporate work.",
+    "featured": false,
+    "deliverables": ["Full-day coverage", "800 edited photos", "Priority editing and premium album"]
+  }
 ]

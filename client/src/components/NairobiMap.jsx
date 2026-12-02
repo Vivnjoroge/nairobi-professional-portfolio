@@ -36,10 +36,18 @@ export default function NairobiMap() {
           <path d="M85,55 Q215,112 375,142" fill="none" stroke="#FFFFFF" strokeWidth="5" />
 
           {/* Neighborhood labels */}
-          <text x="64" y="255" className="map-label">KAREN</text>
-          <text x="205" y="114" className="map-label">KILIMANI</text>
-          <text x="342" y="66" className="map-label">ARBORETUM</text>
-          <text x="388" y="168" className="map-label">CBD</text>
+          <text x="64" y="255" className="map-label">
+            KAREN
+          </text>
+          <text x="205" y="114" className="map-label">
+            KILIMANI
+          </text>
+          <text x="342" y="66" className="map-label">
+            ARBORETUM
+          </text>
+          <text x="388" y="168" className="map-label">
+            CBD
+          </text>
 
           {/* Studio Marker */}
           <circle cx="242" cy="146" r="36" fill="url(#pin-glow)" className="map-pulse-ring" />

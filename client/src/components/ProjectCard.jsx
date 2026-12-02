@@ -13,6 +13,7 @@ export default function ProjectCard({ project, index = 0 }) {
       <div className="project-card-media">
         <LazyImage
           src={coverSrc}
+          slides={project.gallery?.length > 1 ? project.gallery : undefined}
           caption={project.caption || project.title}
           alt={`${project.title} — ${project.category} at ${project.venue}`}
         />

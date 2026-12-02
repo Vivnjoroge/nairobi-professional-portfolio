@@ -93,7 +93,9 @@ select {
   gap: 6px;
   font-weight: 700;
   color: var(--ink);
-  transition: color 0.2s var(--ease-out), gap 0.25s var(--ease-out);
+  transition:
+    color 0.2s var(--ease-out),
+    gap 0.25s var(--ease-out);
 }
 
 .text-link:hover {
@@ -127,7 +129,7 @@ select {
 }
 
 :focus-visible {
-  outline: 3px solid #2563EB;
+  outline: 3px solid #2563eb;
   outline-offset: 3px;
 }
 
