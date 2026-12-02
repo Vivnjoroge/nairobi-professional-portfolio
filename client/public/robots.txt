@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nurustudio.co.ke/sitemap.xml
