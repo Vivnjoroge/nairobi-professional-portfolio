@@ -1,5 +1,15 @@
 {
-  "name":"nuru-studio","private":true,"version":"1.0.0","type":"module",
-  "scripts":{"dev":"concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"","build":"npm run build --prefix client","start":"node server/index.js","postinstall":"npm install --prefix client && npm install --prefix server"},
-  "devDependencies":{"concurrently":"^9.1.2"}
+  "name": "nuru-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "build": "npm run build --prefix client",
+    "start": "node server/index.js",
+    "postinstall": "npm install --prefix client && npm install --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
 }
